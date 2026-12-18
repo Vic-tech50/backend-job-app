@@ -1,229 +1,510 @@
 <%- include('layouts/head') %>
-	<div class="main-container">
-		<div class="pd-ltr-20">
-			<div class="card-box pd-20 height-100-p mb-30">
-				<div class="row align-items-center">
-					<div class="col-md-4">
-						<img src="/vendors/images/banner-img.png" alt="">
-					</div>
-					<div class="col-md-8">
-						<h4 class="font-20 weight-500 mb-10 text-capitalize">
-							Welcome back <div class="weight-600 font-30 text-blue">Johnny Brown! <%= user.email %></div>
-						</h4>
-						<p class="font-18 max-width-600">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Unde hic non repellendus debitis iure, doloremque assumenda. Autem modi, corrupti, nobis ea iure fugiat, veniam non quaerat mollitia animi error corporis.</p>
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-xl-3 mb-30">
-					<div class="card-box height-100-p widget-style1">
-						<div class="d-flex flex-wrap align-items-center">
-							<div class="progress-data">
-								<div id="chart"></div>
-							</div>
-							<div class="widget-data">
-								<div class="h4 mb-0">2020</div>
-								<div class="weight-600 font-14">Contact</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col-xl-3 mb-30">
-					<div class="card-box height-100-p widget-style1">
-						<div class="d-flex flex-wrap align-items-center">
-							<div class="progress-data">
-								<div id="chart2"></div>
-							</div>
-							<div class="widget-data">
-								<div class="h4 mb-0">400</div>
-								<div class="weight-600 font-14">Deals</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col-xl-3 mb-30">
-					<div class="card-box height-100-p widget-style1">
-						<div class="d-flex flex-wrap align-items-center">
-							<div class="progress-data">
-								<div id="chart3"></div>
-							</div>
-							<div class="widget-data">
-								<div class="h4 mb-0">350</div>
-								<div class="weight-600 font-14">Campaign</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col-xl-3 mb-30">
-					<div class="card-box height-100-p widget-style1">
-						<div class="d-flex flex-wrap align-items-center">
-							<div class="progress-data">
-								<div id="chart4"></div>
-							</div>
-							<div class="widget-data">
-								<div class="h4 mb-0">$6060</div>
-								<div class="weight-600 font-14">Worth</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-xl-8 mb-30">
-					<div class="card-box height-100-p pd-20">
-						<h2 class="h4 mb-20">Activity</h2>
-						<div id="chart5"></div>
-					</div>
-				</div>
-				<div class="col-xl-4 mb-30">
-					<div class="card-box height-100-p pd-20">
-						<h2 class="h4 mb-20">Lead Target</h2>
-						<div id="chart6"></div>
-					</div>
-				</div>
-			</div>
-			<div class="card-box mb-30">
-				<h2 class="h4 pd-20">Best Selling Products</h2>
-				<table class="data-table table nowrap">
-					<thead>
-						<tr>
-							<th class="table-plus datatable-nosort">Product</th>
-							<th>Name</th>
-							<th>Color</th>
-							<th>Size</th>
-							<th>Price</th>
-							<th>Oty</th>
-							<th class="datatable-nosort">Action</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td class="table-plus">
-								<img src="/vendors/images/product-1.jpg" width="70" height="70" alt="">
-							</td>
-							<td>
-								<h5 class="font-16">Shirt</h5>
-								by John Doe
-							</td>
-							<td>Black</td>
-							<td>M</td>
-							<td>$1000</td>
-							<td>1</td>
-							<td>
-								<div class="dropdown">
-									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
-										<i class="dw dw-more"></i>
-									</a>
-									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
-										<a class="dropdown-item" href="#"><i class="dw dw-eye"></i> View</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-edit2"></i> Edit</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-delete-3"></i> Delete</a>
-									</div>
-								</div>
-							</td>
-						</tr>
-						<tr>
-							<td class="table-plus">
-								<img src="/vendors/images/product-2.jpg" width="70" height="70" alt="">
-							</td>
-							<td>
-								<h5 class="font-16">Boots</h5>
-								by Lea R. Frith
-							</td>
-							<td>brown</td>
-							<td>9UK</td>
-							<td>$900</td>
-							<td>1</td>
-							<td>
-								<div class="dropdown">
-									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
-										<i class="dw dw-more"></i>
-									</a>
-									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
-										<a class="dropdown-item" href="#"><i class="dw dw-eye"></i> View</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-edit2"></i> Edit</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-delete-3"></i> Delete</a>
-									</div>
-								</div>
-							</td>
-						</tr>
-						<tr>
-							<td class="table-plus">
-								<img src="/vendors/images/product-3.jpg" width="70" height="70" alt="">
-							</td>
-							<td>
-								<h5 class="font-16">Hat</h5>
-								by Erik L. Richards
-							</td>
-							<td>Orange</td>
-							<td>M</td>
-							<td>$100</td>
-							<td>4</td>
-							<td>
-								<div class="dropdown">
-									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
-										<i class="dw dw-more"></i>
-									</a>
-									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
-										<a class="dropdown-item" href="#"><i class="dw dw-eye"></i> View</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-edit2"></i> Edit</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-delete-3"></i> Delete</a>
-									</div>
-								</div>
-							</td>
-						</tr>
-						<tr>
-							<td class="table-plus">
-								<img src="/vendors/images/product-4.jpg" width="70" height="70" alt="">
-							</td>
-							<td>
-								<h5 class="font-16">Long Dress</h5>
-								by Renee I. Hansen
-							</td>
-							<td>Gray</td>
-							<td>L</td>
-							<td>$1000</td>
-							<td>1</td>
-							<td>
-								<div class="dropdown">
-									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
-										<i class="dw dw-more"></i>
-									</a>
-									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
-										<a class="dropdown-item" href="#"><i class="dw dw-eye"></i> View</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-edit2"></i> Edit</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-delete-3"></i> Delete</a>
-									</div>
-								</div>
-							</td>
-						</tr>
-						<tr>
-							<td class="table-plus">
-								<img src="/vendors/images/product-5.jpg" width="70" height="70" alt="">
-							</td>
-							<td>
-								<h5 class="font-16">Blazer</h5>
-								by Vicki M. Coleman
-							</td>
-							<td>Blue</td>
-							<td>M</td>
-							<td>$1000</td>
-							<td>1</td>
-							<td>
-								<div class="dropdown">
-									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
-										<i class="dw dw-more"></i>
-									</a>
-									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
-										<a class="dropdown-item" href="#"><i class="dw dw-eye"></i> View</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-edit2"></i> Edit</a>
-										<a class="dropdown-item" href="#"><i class="dw dw-delete-3"></i> Delete</a>
-									</div>
-								</div>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
 
-            <%- include('layouts/footer') %>
+<%
+  // Safe defaults keep the page renderable while dashboard data is being connected.
+  const stats = typeof dashboardStats !== 'undefined' ? dashboardStats : {};
+  const bookings = typeof recentBookings !== 'undefined' ? recentBookings : [];
+  const verificationQueue = typeof pendingArtisans !== 'undefined' ? pendingArtisans : [];
+  const labels = typeof chartLabels !== 'undefined' ? chartLabels : [];
+  const values = typeof chartData !== 'undefined' ? chartData : [];
+  const adminName = (typeof user !== 'undefined' && user && user.fullname)
+    ? user.fullname
+    : 'Administrator';
+  const adminEmail = (typeof user !== 'undefined' && user && user.email)
+    ? user.email
+    : '';
+  const money = (amount) => '₦' + Number(amount || 0).toLocaleString('en-NG');
+  const statusClass = (status) => {
+    const value = String(status || 'pending').toLowerCase();
+    if (['completed', 'approved', 'verified', 'paid'].includes(value)) return 'is-success';
+    if (['confirmed', 'accepted', 'processing'].includes(value)) return 'is-info';
+    if (['cancelled', 'rejected', 'failed'].includes(value)) return 'is-danger';
+    return 'is-warning';
+  };
+%>
+
+<style>
+  :root {
+    --ah-ink: #182230;
+    --ah-muted: #788597;
+    --ah-line: #e9edf3;
+    --ah-bg: #f6f8fb;
+    --ah-primary: #5b5ce2;
+    --ah-primary-soft: #efefff;
+    --ah-sidebar: #171d2b;
+  }
+
+  body { background: var(--ah-bg); }
+  .main-container { background: var(--ah-bg); min-height: 100vh; }
+  .ah-dashboard { padding: 26px 24px 36px; color: var(--ah-ink); }
+  .ah-dashboard * { box-sizing: border-box; }
+
+  .ah-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; margin-bottom: 26px;
+  }
+  .ah-eyebrow {
+    color: var(--ah-muted); font-size: 12px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px;
+  }
+  .ah-page-title { font-size: 25px; line-height: 1.2; font-weight: 800; margin: 0; }
+  .ah-top-actions { display: flex; align-items: center; gap: 12px; }
+  .ah-date {
+    border: 1px solid var(--ah-line); border-radius: 11px; background: #fff;
+    padding: 10px 13px; color: #5e6a7a; font-size: 12px; font-weight: 600;
+  }
+  .ah-admin {
+    display: flex; align-items: center; gap: 10px; padding-left: 14px;
+    border-left: 1px solid var(--ah-line);
+  }
+  .ah-avatar {
+    width: 40px; height: 40px; border-radius: 13px; display: grid;
+    place-items: center; color: #fff; background: linear-gradient(135deg,#7778f3,#4849c8);
+    font-size: 15px; font-weight: 800;
+  }
+  .ah-admin-name { font-size: 13px; font-weight: 750; margin: 0; }
+  .ah-admin-email { font-size: 11px; color: var(--ah-muted); margin: 2px 0 0; }
+
+  .ah-welcome {
+    position: relative; overflow: hidden; border-radius: 18px; padding: 27px 30px;
+    margin-bottom: 22px; color: #fff;
+    background: linear-gradient(112deg,#34378f 0%,#5558d9 58%,#7779ed 100%);
+    box-shadow: 0 12px 28px rgba(72,74,190,.15);
+  }
+  .ah-welcome:after {
+    content: ""; position: absolute; width: 250px; height: 250px; right: 7%;
+    top: -145px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255,255,255,.045), 0 0 0 58px rgba(255,255,255,.035);
+  }
+  .ah-welcome-content { position: relative; z-index: 1; max-width: 620px; }
+  .ah-welcome h2 { color: #fff; font-size: 23px; font-weight: 800; margin: 0 0 8px; }
+  .ah-welcome p { color: rgba(255,255,255,.78); font-size: 13px; margin: 0 0 18px; }
+  .ah-welcome-link {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px;
+    border-radius: 9px; color: #383a9d !important; background: #fff;
+    font-size: 12px; font-weight: 750; text-decoration: none !important;
+  }
+
+  .ah-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; margin-bottom: 20px; }
+  .ah-stat {
+    background: #fff; border: 1px solid var(--ah-line); border-radius: 15px;
+    padding: 18px; min-width: 0; box-shadow: 0 3px 12px rgba(25,35,55,.025);
+  }
+  .ah-stat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ah-stat-label { color: var(--ah-muted); font-size: 12px; font-weight: 650; margin: 0; }
+  .ah-stat-icon {
+    width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 15px;
+  }
+  .ah-purple { color: #5b5ce2; background: #efefff; }
+  .ah-blue { color: #2584c7; background: #e9f5ff; }
+  .ah-green { color: #15966a; background: #e7f8f0; }
+  .ah-orange { color: #d88725; background: #fff4e5; }
+  .ah-stat-value { font-size: 27px; letter-spacing: -.6px; font-weight: 850; margin: 15px 0 4px; }
+  .ah-stat-foot { color: #9aa4b2; font-size: 11px; margin: 0; }
+
+  .ah-panel {
+    background: #fff; border: 1px solid var(--ah-line); border-radius: 15px;
+    padding: 20px; height: 100%; box-shadow: 0 3px 12px rgba(25,35,55,.025);
+  }
+  .ah-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+  .ah-panel-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .ah-panel-subtitle { color: var(--ah-muted); font-size: 11px; margin: 4px 0 0; }
+  .ah-link { color: var(--ah-primary); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .ah-chart-wrap { height: 265px; position: relative; }
+  .ah-content-row { margin-bottom: 20px; }
+  .ah-table { width: 100%; border-collapse: collapse; min-width: 650px; }
+  .ah-table th {
+    color: #96a0ae; font-size: 10px; letter-spacing: .06em; text-transform: uppercase;
+    font-weight: 750; padding: 11px 12px; border-bottom: 1px solid var(--ah-line);
+  }
+  .ah-table td { padding: 14px 12px; border-bottom: 1px solid #f0f2f6; font-size: 12px; color: #465264; }
+  .ah-table tr:last-child td { border-bottom: 0; }
+  .ah-person { display: flex; align-items: center; gap: 9px; min-width: 140px; }
+  .ah-person-avatar {
+    width: 31px; height: 31px; border-radius: 10px; display: grid; place-items: center;
+    background: #f0f1ff; color: #5b5ce2; font-size: 11px; font-weight: 800; flex: 0 0 auto;
+  }
+  .ah-person strong { display: block; color: var(--ah-ink); font-size: 12px; font-weight: 750; }
+  .ah-person small { display: block; color: #9aa4b2; font-size: 10px; margin-top: 2px; }
+  .ah-status {
+    display: inline-block; border-radius: 30px; padding: 5px 9px;
+    font-size: 10px; font-weight: 750; text-transform: capitalize;
+  }
+  .is-success { color: #16835d; background: #e7f7ef; }
+  .is-info { color: #2878b8; background: #e9f4ff; }
+  .is-warning { color: #ad741e; background: #fff4df; }
+  .is-danger { color: #c54e56; background: #ffeded; }
+  .ah-view {
+    display: inline-grid; place-items: center; width: 29px; height: 29px;
+    border-radius: 8px; color: #6672d9; background: #f1f1ff; text-decoration: none;
+  }
+  .ah-empty { text-align: center; padding: 28px 12px !important; color: #9aa4b2 !important; }
+  .ah-queue-item { display: flex; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid #f0f2f6; }
+  .ah-queue-item:last-child { border-bottom: 0; }
+  .ah-queue-info { flex: 1; min-width: 0; }
+  .ah-queue-info strong { display: block; font-size: 12px; color: var(--ah-ink); }
+  .ah-queue-info small { color: var(--ah-muted); font-size: 10px; }
+  .ah-review-btn {
+    border: 0; background: var(--ah-primary-soft); color: var(--ah-primary);
+    padding: 7px 10px; border-radius: 8px; font-size: 10px; font-weight: 750;
+  }
+  .ah-shortcut {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    border: 1px solid var(--ah-line); border-radius: 11px; margin-bottom: 9px;
+    color: var(--ah-ink) !important; text-decoration: none !important; transition: .2s;
+  }
+  .ah-shortcut:hover { border-color: #c9caff; background: #fafaff; transform: translateY(-1px); }
+  .ah-shortcut-icon {
+    width: 36px; height: 36px; display: grid; place-items: center;
+    border-radius: 10px; background: #f0f1ff; color: var(--ah-primary);
+  }
+  .ah-shortcut strong { display: block; font-size: 11px; }
+  .ah-shortcut small { display: block; color: var(--ah-muted); font-size: 10px; margin-top: 2px; }
+  .ah-footer { color: #a0a9b5; font-size: 10px; text-align: center; padding: 18px 0 0; }
+
+  @media (max-width: 1100px) {
+    .ah-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 767px) {
+    .ah-dashboard { padding: 18px 12px 28px; }
+    .ah-topbar { align-items: flex-start; }
+    .ah-page-title { font-size: 21px; }
+    .ah-date { display: none; }
+    .ah-admin { padding-left: 0; border: 0; }
+    .ah-admin-email { display: none; }
+    .ah-welcome { padding: 23px 20px; }
+    .ah-welcome h2 { font-size: 20px; }
+    .ah-grid { gap: 10px; }
+    .ah-stat { padding: 14px; }
+    .ah-stat-value { font-size: 23px; }
+    .ah-panel { padding: 16px; }
+    .ah-chart-wrap { height: 230px; }
+  }
+  @media (max-width: 390px) {
+    .ah-grid { grid-template-columns: 1fr 1fr; }
+    .ah-stat-label { font-size: 11px; }
+    .ah-stat-icon { width: 33px; height: 33px; }
+  }
+</style>
+
+<div class="main-container">
+  <div class="pd-ltr-20">
+    <div class="ah-dashboard">
+
+      <!-- Page heading and admin profile -->
+      <header class="ah-topbar">
+        <div>
+          <div class="ah-eyebrow">Platform control centre</div>
+          <h1 class="ah-page-title">Dashboard overview</h1>
+        </div>
+        <div class="ah-top-actions">
+          <div class="ah-date">
+            <i class="fa fa-calendar-day mr-1"></i>
+            <%= new Date().toLocaleDateString('en-NG', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+          </div>
+          <div class="ah-admin">
+            <div class="ah-avatar"><%= String(adminName).trim().charAt(0).toUpperCase() %></div>
+            <div>
+              <p class="ah-admin-name"><%= adminName %></p>
+              <p class="ah-admin-email"><%= adminEmail %></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Welcome banner -->
+      <section class="ah-welcome">
+        <div class="ah-welcome-content">
+          <h2>Good to have you back, <%= adminName.split(' ')[0] %>.</h2>
+          <p>Here is a snapshot of your artisan marketplace. Keep track of bookings, customers, service providers and the activity happening across your platform.</p>
+          <a href="/admin/booking" class="ah-welcome-link">
+            Review bookings <i class="fa fa-arrow-right"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- Key platform metrics -->
+      <section class="ah-grid">
+        <article class="ah-stat">
+          <div class="ah-stat-head">
+            <p class="ah-stat-label">Total customers</p>
+            <span class="ah-stat-icon ah-purple"><i class="fa fa-users"></i></span>
+          </div>
+          <div class="ah-stat-value"><%= Number(stats.totalCustomers || 0).toLocaleString('en-NG') %></div>
+          <p class="ah-stat-foot">People using your platform</p>
+        </article>
+
+        <article class="ah-stat">
+          <div class="ah-stat-head">
+            <p class="ah-stat-label">Registered artisans</p>
+            <span class="ah-stat-icon ah-blue"><i class="fa fa-user-gear"></i></span>
+          </div>
+          <div class="ah-stat-value"><%= Number(stats.totalArtisans || 0).toLocaleString('en-NG') %></div>
+          <p class="ah-stat-foot">Service providers on the platform</p>
+        </article>
+
+        <article class="ah-stat">
+          <div class="ah-stat-head">
+            <p class="ah-stat-label">Total bookings</p>
+            <span class="ah-stat-icon ah-green"><i class="fa fa-calendar-check"></i></span>
+          </div>
+          <div class="ah-stat-value"><%= Number(stats.totalBookings || 0).toLocaleString('en-NG') %></div>
+          <p class="ah-stat-foot">All booking requests received</p>
+        </article>
+
+        <article class="ah-stat">
+          <div class="ah-stat-head">
+            <p class="ah-stat-label">Awaiting attention</p>
+            <span class="ah-stat-icon ah-orange"><i class="fa fa-hourglass-half"></i></span>
+          </div>
+          <div class="ah-stat-value"><%= Number(stats.pendingBookings || 0).toLocaleString('en-NG') %></div>
+          <p class="ah-stat-foot">Bookings awaiting a response</p>
+        </article>
+      </section>
+
+      <!-- Booking activity and status summary -->
+      <div class="row ah-content-row">
+        <div class="col-xl-8 mb-3">
+          <section class="ah-panel">
+            <div class="ah-panel-head">
+              <div>
+                <h3 class="ah-panel-title">Booking activity</h3>
+                <p class="ah-panel-subtitle">Booking requests received over the selected period</p>
+              </div>
+              <span class="ah-status is-info">Activity</span>
+            </div>
+            <div class="ah-chart-wrap">
+              <canvas id="ahBookingChart"></canvas>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-xl-4 mb-3">
+          <section class="ah-panel">
+            <div class="ah-panel-head">
+              <div>
+                <h3 class="ah-panel-title">Booking status</h3>
+                <p class="ah-panel-subtitle">Current booking breakdown</p>
+              </div>
+            </div>
+            <div class="ah-chart-wrap" style="height:220px;">
+              <canvas id="ahStatusChart"></canvas>
+            </div>
+            <div class="d-flex justify-content-between flex-wrap mt-2">
+              <small class="text-muted">Confirmed: <strong><%= Number(stats.confirmedBookings || 0) %></strong></small>
+              <small class="text-muted">Completed: <strong><%= Number(stats.completedBookings || 0) %></strong></small>
+              <small class="text-muted">Cancelled: <strong><%= Number(stats.cancelledBookings || 0) %></strong></small>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Recent bookings -->
+      <div class="row ah-content-row">
+        <div class="col-xl-8 mb-3">
+          <section class="ah-panel">
+            <div class="ah-panel-head">
+              <div>
+                <h3 class="ah-panel-title">Recent bookings</h3>
+                <p class="ah-panel-subtitle">The latest service requests on your platform</p>
+              </div>
+              <a class="ah-link" href="/admin/booking">View all bookings <i class="fa fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="ah-table">
+                <thead>
+                  <tr>
+                    <th>Booking</th>
+                    <th>Customer</th>
+                    <th>Artisan</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if (bookings && bookings.length) { %>
+                    <% bookings.slice(0, 7).forEach((booking) => { %>
+                      <tr>
+                        <td><strong>#<%= booking.booking_id || booking.id || '—' %></strong></td>
+                        <td>
+                          <div class="ah-person">
+                            <span class="ah-person-avatar"><%= String(booking.customer_name || 'C').charAt(0).toUpperCase() %></span>
+                            <span><strong><%= booking.customer_name || 'Customer' %></strong><small>Customer</small></span>
+                          </div>
+                        </td>
+                        <td><%= booking.artisan_name || 'Not assigned' %></td>
+                        <td><%= booking.service || 'Service request' %></td>
+                        <td><span class="ah-status <%= statusClass(booking.status) %>"><%= booking.status || 'Pending' %></span></td>
+                        <td><a class="ah-view" href="/admin/booking/show/<%= booking.id %>" title="View booking"><i class="fa fa-arrow-up-right-from-square"></i></a></td>
+                      </tr>
+                    <% }) %>
+                  <% } else { %>
+                    <tr><td colspan="6" class="ah-empty">No booking records to display yet.</td></tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Artisan verification queue -->
+        <div class="col-xl-4 mb-3">
+          <section class="ah-panel">
+            <div class="ah-panel-head">
+              <div>
+                <h3 class="ah-panel-title">Artisan verification</h3>
+                <p class="ah-panel-subtitle">New artisans awaiting review</p>
+              </div>
+              <a href="/admin/artisans" class="ah-link">View all</a>
+            </div>
+
+            <% if (verificationQueue && verificationQueue.length) { %>
+              <% verificationQueue.slice(0, 5).forEach((artisan) => { %>
+                <div class="ah-queue-item">
+                  <span class="ah-person-avatar"><%= String(artisan.fullname || artisan.name || 'A').charAt(0).toUpperCase() %></span>
+                  <div class="ah-queue-info">
+                    <strong><%= artisan.fullname || artisan.name || 'New artisan' %></strong>
+                    <small><%= artisan.job || artisan.occupation || artisan.service || 'Service provider' %></small>
+                  </div>
+                  <a class="ah-review-btn" href="/admin/artisan/show/<%= artisan.id %>">Review</a>
+                </div>
+              <% }) %>
+            <% } else { %>
+              <div class="ah-empty">There are no artisans waiting for verification.</div>
+            <% } %>
+          </section>
+        </div>
+      </div>
+
+      <!-- Management shortcuts -->
+      <section class="ah-panel">
+        <div class="ah-panel-head">
+          <div>
+            <h3 class="ah-panel-title">Manage your platform</h3>
+            <p class="ah-panel-subtitle">Jump straight to the areas that need your attention</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 col-sm-6">
+            <a href="/admin/users" class="ah-shortcut">
+              <span class="ah-shortcut-icon"><i class="fa fa-users"></i></span>
+              <span><strong>Manage customers</strong><small>View and manage user accounts</small></span>
+            </a>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <a href="/admin/artisans" class="ah-shortcut">
+              <span class="ah-shortcut-icon"><i class="fa fa-screwdriver-wrench"></i></span>
+              <span><strong>Manage artisans</strong><small>Profiles, skills and verification</small></span>
+            </a>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <a href="/admin/booking" class="ah-shortcut">
+              <span class="ah-shortcut-icon"><i class="fa fa-calendar-check"></i></span>
+              <span><strong>Manage bookings</strong><small>Track every service request</small></span>
+            </a>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <a href="/admin/jobs" class="ah-shortcut">
+              <span class="ah-shortcut-icon"><i class="fa fa-toolbox"></i></span>
+              <span><strong>Job categories</strong><small>Organise artisan occupations</small></span>
+            </a>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <a href="/admin/reviews" class="ah-shortcut">
+              <span class="ah-shortcut-icon"><i class="fa fa-star"></i></span>
+              <span><strong>Customer reviews</strong><small>Monitor service feedback</small></span>
+            </a>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <a href="/admin/settings" class="ah-shortcut">
+              <span class="ah-shortcut-icon"><i class="fa fa-sliders"></i></span>
+              <span><strong>Platform settings</strong><small>Configure your application</small></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="ah-footer">
+        Artisan marketplace administration · <%= new Date().getFullYear() %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js for the dashboard visualisations -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // These arrays are supplied by the Express dashboard route.
+//   const bookingLabels = <%- JSON.stringify(labels) %>;
+//   const bookingValues = <%- JSON.stringify(values) %>;
+
+  // Draw the booking activity chart.
+  const bookingCanvas = document.getElementById('ahBookingChart');
+  if (bookingCanvas) {
+    new Chart(bookingCanvas, {
+      type: 'line',
+      data: {
+        labels: bookingLabels,
+        datasets: [{
+          label: 'Bookings',
+          data: bookingValues,
+          borderColor: '#5b5ce2',
+          backgroundColor: 'rgba(91, 92, 226, 0.10)',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.38,
+          pointRadius: 3,
+          pointHoverRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f0f2f6' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  // Draw the booking status chart.
+  const statusCanvas = document.getElementById('ahStatusChart');
+  if (statusCanvas) {
+    new Chart(statusCanvas, {
+      type: 'doughnut',
+      data: {
+        labels: ['Pending', 'Confirmed', 'Completed', 'Cancelled'],
+        datasets: [{
+          data: [
+            // <%= Number(stats.pendingBookings || 0) %>,
+            // <%= Number(stats.confirmedBookings || 0) %>,
+            // <%= Number(stats.completedBookings || 0) %>,
+            // <%= Number(stats.cancelledBookings || 0) %>
+          ],
+          backgroundColor: ['#f3b64b', '#54a6e8', '#43b889', '#e77a80'],
+          borderWidth: 0,
+          hoverOffset: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { usePointStyle: true, boxWidth: 7, padding: 15, font: { size: 10 } }
+          }
+        }
+      }
+    });
+  }
+</script>
+
+<%- include('layouts/footer') %>

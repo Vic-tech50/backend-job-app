@@ -5,7 +5,10 @@ const db = require("../db"); //import database connection from db.js
 const jwt = require('jsonwebtoken')
 require("dotenv").config(); //npm install dotenv
 const authenticateJWT = require('../middleware/jwt')
-
+// npm install nodemailer crypto
+const crypto = require("crypto");
+const nodemailer = require("nodemailer");
+const sendEmail = require("../config/email");
 const rateLimit = require("express-rate-limit");
 
 const router = express.Router();
@@ -237,6 +240,215 @@ router.get('/login', function(req, res) {
         error: req.query.error || null
     });
 });
+
+
+router.get('/forgetpassword', function(req, res) {
+  res.render('admin/auth/forgetpassword');
+});
+
+
+router.post("/forgetPassword", async (req, res) => {
+    try {
+        // Get and validate email
+        const email = req.body.email?.trim().toLowerCase();
+
+        if (!email) {
+            req.flash("error", "Email is required.");
+            return res.redirect("back");
+        }
+
+        // Find user by email
+        const [rows] = await db.query(
+            `SELECT id, email, fullname
+             FROM users
+             WHERE email = ?
+             LIMIT 1`,
+            [email]
+        );
+
+        // Use the same response whether the account exists or not
+        const successMessage =
+            "If an account exists with this email, you will receive a password reset link.";
+
+        if (rows.length === 0) {
+            req.flash("success", successMessage);
+            return res.redirect("back");
+        }
+
+        const user = rows[0];
+
+        // Generate a secure random token
+        const resetToken = crypto.randomBytes(32).toString("hex");
+
+        // Hash the token before storing it
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(resetToken)
+            .digest("hex");
+
+        // Token expires after 60 minutes
+        const expires = new Date(Date.now() + 60 * 60 * 1000);
+
+        // Save hashed token and expiration time
+        await db.query(
+            `UPDATE users
+             SET reset_token = ?, reset_expires = ?
+             WHERE id = ?`,
+            [hashedToken, expires, user.id]
+        );
+
+        // Generate reset URL using your application domain
+        const resetLink = new URL(
+            `/auth/reset-password/${resetToken}`,
+            process.env.APP_URL
+        ).toString();
+
+        // Send password reset email
+        try {
+            await sendEmail({
+                to: user.email,
+                subject: "Password Reset Request",
+                template: "forgetpassword.ejs",
+                data: {
+                    name: user.fullname,
+                    resetLink,
+                    expiry_minutes: 60,
+                    company_name: process.env.APP_NAME || "Your Company",
+                    support_email: process.env.SUPPORT_EMAIL || "",
+                    year: new Date().getFullYear(),
+                    logo_url: `${process.env.APP_URL}/images/logo.png`
+                }
+            });
+        } catch (emailError) {
+            // Invalidate token if email delivery fails
+            await db.query(
+                `UPDATE users
+                 SET reset_token = NULL, reset_expires = NULL
+                 WHERE id = ?`,
+                [user.id]
+            );
+
+            throw emailError;
+        }
+
+        req.flash("success", successMessage);
+        return res.redirect("back");
+
+    } catch (error) {
+        console.error("Forgot Password Error:", error);
+
+        req.flash(
+            "error",
+            "Unable to process your request. Please try again later."
+        );
+
+        return res.redirect("back");
+    }
+});
+
+
+router.get("/reset-password/:token", async (req, res) => {
+    try {
+        // Get token from URL
+        const { token } = req.params;
+
+        // Hash the received token
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+
+        // Find user with a valid, unexpired token
+        const [rows] = await db.query(
+            `SELECT id, email
+             FROM users
+             WHERE reset_token = ?
+             AND reset_expires > NOW()
+             LIMIT 1`,
+            [hashedToken]
+        );
+
+        if (rows.length === 0) {
+            req.flash("error", "This password reset link is invalid or has expired.");
+            return res.redirect("/admin/auth/forgetPassword");
+        }
+
+        // Display your reset password page
+        return res.render("admin/auth/resetpassword", {
+            token
+        });
+
+    } catch (error) {
+        console.error("Reset Token Error:", error);
+        req.flash("error", "Something went wrong.");
+        return res.redirect("/admin/auth/forgetPassword");
+    }
+});
+
+router.post("/reset-password", async (req, res) => {
+    try {
+        const { token, password, confirmPassword } = req.body;
+
+        if (!token || !password || !confirmPassword) {
+            req.flash("error", "All fields are required.");
+            return res.redirect("back");
+        }
+
+        if (password.length < 8) {
+            req.flash("error", "Password must be at least 8 characters.");
+            return res.redirect("back");
+        }
+
+        if (password !== confirmPassword) {
+            req.flash("error", "Passwords do not match.");
+            return res.redirect("back");
+        }
+
+        // Hash the reset token
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+
+        // Verify token is still valid
+        const [rows] = await db.query(
+            `SELECT id FROM users
+             WHERE reset_token = ?
+             AND reset_expires > NOW()
+             LIMIT 1`,
+            [hashedToken]
+        );
+
+        if (rows.length === 0) {
+            req.flash("error", "Invalid or expired reset link.");
+            return res.redirect("/auth/forgetPassword");
+        }
+
+        // Hash new password
+        const hashedPassword = await bcrypt.hash(password, 12);
+
+        // Update password and invalidate token
+        await db.query(
+            `UPDATE users
+             SET password = ?,
+                 reset_token = NULL,
+                 reset_expires = NULL
+             WHERE id = ?`,
+            [hashedPassword, rows[0].id]
+        );
+
+        req.flash("success", "Password updated successfully. Please log in.");
+        return res.redirect("/auth/login");
+
+    } catch (error) {
+        console.error("Password Reset Error:", error);
+
+        req.flash("error", "Unable to reset password. Please try again.");
+        return res.redirect("back");
+    }
+});
+
+
 
 
 router.post("/admin/login", loginLimiter, async (req, res) => {
